@@ -1,0 +1,144 @@
+<% layout("/layouts/boilerplate") %>
+
+
+
+<h3 class="mb-4">All Listings</h3>
+<!-- REPLACE YOUR EXISTING FILTER BAR SECTION WITH THIS -->
+<div class="filters-wrapper">
+    <div class="arrow-btn">
+        <i class="fa-solid fa-chevron-left"></i>
+    </div>
+
+    <div id="filters">
+        <div class="filter">
+            <i class="fa-solid fa-fire"></i>
+            <p>Trending</p>
+        </div>
+
+        <div class="filter">
+            <i class="fa-solid fa-bed"></i>
+            <p>Rooms</p>
+        </div>
+
+        <div class="filter">
+            <i class="fa-solid fa-house"></i>
+            <p>Icons</p>
+        </div>
+
+        <div class="filter">
+            <i class="fa-solid fa-mountain"></i>
+            <p>Mountains</p>
+        </div>
+
+        <div class="filter">
+            <i class="fa-solid fa-water"></i>
+            <p>Amazing Pools</p>
+        </div>
+
+        <div class="filter">
+            <i class="fa-solid fa-campground"></i>
+            <p>Camping</p>
+        </div>
+
+        <div class="filter">
+            <i class="fa-solid fa-umbrella-beach"></i>
+            <p>Beach</p>
+        </div>
+
+        <div class="filter">
+            <i class="fa-solid fa-snowflake"></i>
+            <p>Arctic</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Main wrapper to align buttons and items horizontally */
+    .filters-wrapper {
+        display: flex;
+        align-items: center;
+        margin: 1.5rem 0 1rem 0;
+    }
+
+    #filters {
+        display: flex;
+        align-items: center;
+        gap: 2rem; /* Exact horizontal spacing between icons */
+        overflow-x: auto;
+    }
+
+    /* Hide scrollbars but keep scroll functionality */
+    #filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter {
+        text-align: center;
+        color: #717171; /* Airbnb's default unselected grey */
+        cursor: pointer;
+        opacity: 0.8;
+        transition: all 0.2s ease;
+        border-bottom: 2px solid transparent;
+        padding-bottom: 0.5rem;
+        min-width: 60px;
+    }
+
+    .filter i {
+        font-size: 1.5rem; /* Standardized icon sizing */
+    }
+
+    .filter p {
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: 0.5rem;
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+
+    /* Exact Airbnb hover effect: turns dark with a clean underline */
+    .filter:hover {
+        opacity: 1;
+        color: #222222;
+        border-bottom: 2px solid #DDDDDD;
+    }
+
+    /* Style for navigation arrow wrapper */
+    .arrow-btn {
+        border: 1px solid #DDDDDD;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        cursor: pointer;
+        background-color: #fff;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    
+    .arrow-btn i {
+        font-size: 0.75rem;
+        color: #222222;
+    }
+</style>
+
+<!-- LISTINGS -->
+<!-- SEARCH FOR THIS SECTION AT THE BOTTOM OF YOUR FILE AND REPLACE IT -->
+<!-- UPDATE THIS GRID ROW SECTION IN YOUR INDEX.EJS -->
+<!-- UPDATE THIS ROW SECTION IN YOUR INDEX.EJS -->
+<div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 row-cols-1 g-4">
+    <% for(let listing of allListings){ %>
+    <div class="col">
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+            <div class="card listing-card">
+                <img src="<%= listing.image.url %>" class="card-img-top" alt="listing image">
+                <div class="card-body">
+                    <h5 class="card-title"><%= listing.title %></h5>
+                    <p class="card-text">₹ <%= listing.price.toLocaleString("en-IN") %> / night</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <% } %>
+</div>
